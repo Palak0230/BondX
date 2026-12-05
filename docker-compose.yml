@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bondx-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bondx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bondx_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-bondx}
+    ports:
+      - "5432:5432"
+    volumes:
+      - bondx_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bondx} -d ${POSTGRES_DB:-bondx}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bondx-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: BondX
+      APP_ENV: ${APP_ENV:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      SECRET_KEY: ${SECRET_KEY:-bondx-dev-secret-key-change-in-production-2026}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bondx}:${POSTGRES_PASSWORD:-bondx_dev_password}@postgres:5432/${POSTGRES_DB:-bondx}
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bondx-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  bondx_pgdata:

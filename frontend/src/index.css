@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-[#060910] dark:text-slate-100;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Landing & Workbench Aurora + Fluted Glass Aesthetic */
+.bondx-aurora-canvas {
+  background-color: #060910;
+  background-image:
+    radial-gradient(68% 54% at 50% 94%, rgba(37, 99, 235, 0.72) 0%, rgba(59, 72, 246, 0.36) 34%, rgba(6, 9, 16, 0) 74%),
+    radial-gradient(62% 52% at 24% 72%, rgba(20, 184, 166, 0.42) 0%, rgba(13, 148, 136, 0.14) 44%, rgba(6, 9, 16, 0) 76%),
+    radial-gradient(62% 52% at 76% 72%, rgba(45, 212, 191, 0.38) 0%, rgba(14, 116, 144, 0.14) 44%, rgba(6, 9, 16, 0) 76%),
+    radial-gradient(90% 45% at 50% 10%, rgba(8, 12, 20, 0.96) 0%, rgba(6, 9, 16, 0.4) 100%);
+}
+
+@layer utilities {
+  .bondx-workbench-bg {
+    background-color: #060910;
+    background-image:
+      radial-gradient(60% 45% at 50% 100%, rgba(37, 99, 235, 0.28) 0%, rgba(59, 72, 246, 0.12) 38%, rgba(6, 9, 16, 0) 75%),
+      radial-gradient(50% 45% at 15% 20%, rgba(20, 184, 166, 0.14) 0%, rgba(6, 9, 16, 0) 70%),
+      radial-gradient(50% 45% at 88% 18%, rgba(45, 212, 191, 0.12) 0%, rgba(6, 9, 16, 0) 70%);
+  }
+}
+
+.bondx-fluted-column {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.01) 38%,
+    rgba(3, 6, 12, 0.28) 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(2.5px);
+}
+
+.bondx-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+}
+
+@keyframes bondxFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bondxBlurReveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes bondxRiseUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-fade-down {
+  animation: bondxFadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-blur-1 {
+  animation: bondxBlurReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.anim-blur-2 {
+  animation: bondxBlurReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+.anim-blur-3 {
+  animation: bondxBlurReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+.anim-rise-card {
+  animation: bondxRiseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}

@@ -1,0 +1,116 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-05T10:11:46.978220+00:00",
+    "python_version": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count_logical": 16,
+    "ram_total_gb": 15.68
+  },
+  "runs": [
+    {
+      "mode": "reference",
+      "workload_size": 100,
+      "total_time_ms": 47.597,
+      "throughput_bonds_per_sec": 2100.98,
+      "p50_single_ms": 0.2683,
+      "p95_single_ms": 1.6782,
+      "p99_single_ms": 1.9543,
+      "rss_mb": 36.76,
+      "rss_delta_mb": 0.04,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 1.0
+    },
+    {
+      "mode": "optimized",
+      "workload_size": 100,
+      "total_time_ms": 56.991,
+      "throughput_bonds_per_sec": 1754.65,
+      "p50_single_ms": 0.3061,
+      "p95_single_ms": 1.7529,
+      "p99_single_ms": 2.0774,
+      "rss_mb": 38.0,
+      "rss_delta_mb": 1.23,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 0.84
+    },
+    {
+      "mode": "reference",
+      "workload_size": 1000,
+      "total_time_ms": 477.186,
+      "throughput_bonds_per_sec": 2095.62,
+      "p50_single_ms": 0.2798,
+      "p95_single_ms": 1.772,
+      "p99_single_ms": 1.9775,
+      "rss_mb": 37.81,
+      "rss_delta_mb": 0.54,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 1.0
+    },
+    {
+      "mode": "optimized",
+      "workload_size": 1000,
+      "total_time_ms": 89.884,
+      "throughput_bonds_per_sec": 11125.49,
+      "p50_single_ms": 0.3033,
+      "p95_single_ms": 1.7284,
+      "p99_single_ms": 2.0722,
+      "rss_mb": 39.66,
+      "rss_delta_mb": 1.85,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 5.31
+    },
+    {
+      "mode": "reference",
+      "workload_size": 10000,
+      "total_time_ms": 15326.48,
+      "throughput_bonds_per_sec": 652.47,
+      "p50_single_ms": 0.8458,
+      "p95_single_ms": 4.8345,
+      "p99_single_ms": 5.5591,
+      "rss_mb": 49.34,
+      "rss_delta_mb": 4.6,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 1.0
+    },
+    {
+      "mode": "optimized",
+      "workload_size": 10000,
+      "total_time_ms": 1378.501,
+      "throughput_bonds_per_sec": 7254.26,
+      "p50_single_ms": 1.1515,
+      "p95_single_ms": 6.3272,
+      "p99_single_ms": 7.5446,
+      "rss_mb": 64.07,
+      "rss_delta_mb": 14.71,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 11.12
+    },
+    {
+      "mode": "reference",
+      "workload_size": 50000,
+      "total_time_ms": 26870.597,
+      "throughput_bonds_per_sec": 1860.77,
+      "p50_single_ms": 0.2721,
+      "p95_single_ms": 1.7256,
+      "p99_single_ms": 2.0823,
+      "rss_mb": 106.82,
+      "rss_delta_mb": 20.17,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 1.0
+    },
+    {
+      "mode": "optimized",
+      "workload_size": 50000,
+      "total_time_ms": 2027.697,
+      "throughput_bonds_per_sec": 24658.52,
+      "p50_single_ms": 0.3059,
+      "p95_single_ms": 1.7467,
+      "p99_single_ms": 2.4568,
+      "rss_mb": 171.91,
+      "rss_delta_mb": 68.09,
+      "max_abs_price_diff": 0.0,
+      "speedup_vs_ref": 13.25
+    }
+  ]
+}
