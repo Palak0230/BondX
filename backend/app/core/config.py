@@ -17,11 +17,15 @@ class Settings(BaseSettings):
     @field_validator("database_url", mode="before")
     @classmethod
     def normalize_database_url(cls, value: str) -> str:
+        if not value or (isinstance(value, str) and not value.strip()):
+            return "sqlite:///./bondx_eval.db"
         if isinstance(value, str):
-            if value.startswith("postgres://"):
-                return "postgresql+psycopg://" + value[len("postgres://"):]
-            if value.startswith("postgresql://"):
-                return "postgresql+psycopg://" + value[len("postgresql://"):]
+            val = value.strip()
+            if val.startswith("postgres://"):
+                return "postgresql+psycopg://" + val[len("postgres://"):]
+            if val.startswith("postgresql://"):
+                return "postgresql+psycopg://" + val[len("postgresql://"):]
+            return val
         return value
     cors_origins: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
 
