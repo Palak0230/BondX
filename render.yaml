@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: bondx-engine
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bondx-postgres
+          property: connectionString
+
+databases:
+  - name: bondx-postgres
+    plan: free
+    databaseName: bondx
+    user: bondx
