@@ -1,4 +1,5 @@
 from functools import lru_cache
+import os
 from typing import List
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,9 @@ class Settings(BaseSettings):
             return "sqlite:///./bondx_eval.db"
         if isinstance(value, str):
             val = value.strip()
+            # Render web containers never host Postgres on localhost/127.0.0.1; fall back safely if .env.example was pasted
+            if os.getenv("RENDER") == "true" and ("@localhost:" in val or "@127.0.0.1:" in val):
+                return "sqlite:///./bondx_eval.db"
             if val.startswith("postgres://"):
                 return "postgresql+psycopg://" + val[len("postgres://"):]
             if val.startswith("postgresql://"):
