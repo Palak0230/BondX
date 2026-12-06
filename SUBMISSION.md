@@ -1,8 +1,9 @@
 # Submission Header: Problem 1 – High-Precision Bond Pricing Engine
 
 - **Candidate Name**: `Palak Pandey`
-- **Institution & Roll Identifier**: `[VIT Bhopal University | 23BCE11061]`
-- **GitHub Repository Link**: `[Public GitHub Repository URL]`
+- **Institution Name**: `VIT Bhopal University`
+- **Roll Number**: `23BCE11061`
+- **GitHub Repository Link**: `https://github.com/Palak0230/High-Precision-Bond-Pricing-Engine`
 - **Target Commit Hash**: `[Exact 7-to-40 Character Commit SHA]`
 
 ---
